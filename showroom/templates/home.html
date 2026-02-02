@@ -1,0 +1,217 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXURY AUTO</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">LUXURY AUTO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-outline-light ms-2 {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-outline-light ms-2 {% if request.resolver_match.url_name == 'register' %}active{% endif %}" href="{% url 'register' %}">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Carousel -->
+<section class="hero">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <img src="{% static 'images/Rolls Royce.jpg' %}" class="d-block w-100 hero-img" alt="Luxury Benz">
+        <div class="carousel-caption d-flex flex-column justify-content-center">
+          <h1>Welcome to Luxury Auto</h1>
+          <p>Your dream car awaits</p>
+          <a href="{% url 'cars' %}" class="btn btn-warning btn-lg">Explore Cars</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="{% static 'images/SUV.jpg' %}" class="d-block w-100 hero-img" alt="BMW">
+        <div class="carousel-caption d-flex flex-column justify-content-center">
+          <h1>Experience the Drive</h1>
+          <p>Top performance & comfort</p>
+          <a href="{% url 'cars' %}" class="btn btn-warning btn-lg">Discover More</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="{% static 'images/Lamborghini.jpg' %}" class="d-block w-100 hero-img" alt="Lamborghini">
+        <div class="carousel-caption d-flex flex-column justify-content-center">
+          <h1>Elegance Meets Power</h1>
+          <p>Drive the future today</p>
+          <a href="{% url 'cars' %}" class="btn btn-warning btn-lg">See Offers</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+<!-- Preview Available Cars -->
+<section id="available-preview" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-4">Our Featured Cars</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="{% static 'images/Benz.jpg' %}" class="card-img-top" alt="Benz">
+          <div class="card-body">
+            <h5 class="card-title">Mercedes Benz S-Class</h5>
+            <p class="fw-bold text-success">From $120,000</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="{% static 'images/BMW.jpg' %}" class="card-img-top" alt="BMW">
+          <div class="card-body">
+            <h5 class="card-title">BMW M5</h5>
+            <p class="fw-bold text-success">From $98,000</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="{% static 'images/Audi Black Royalty.webp' %}" class="card-img-top" alt="Audi">
+          <div class="card-body">
+            <h5 class="card-title">Audi Black Royalty</h5>
+            <p class="fw-bold text-danger">Offer: $85,000</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <a href="{% url 'cars' %}" class="btn btn-primary btn-lg mt-4">View All Cars</a>
+  </div>
+</section>
+
+<!-- About Us Section -->
+<section id="about" class="py-5 bg-light">
+    <div class="container text-center">
+        <h2>About Us</h2>
+        <p>At Luxury Auto, we deliver quality vehicles with top-notch customer service. 
+           Our passion for cars drives us to bring you the best deals and trusted models to match your lifestyle.</p>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-5">
+    <div class="container">
+        <h2 class="text-center">Gallery</h2>
+        <div class="row g-3 mt-4">
+            <div class="col-md-3"><img src="{% static 'images/Toyota Hilux.jpg' %}" class="img-fluid" alt="Gallery 1"></div>
+            <div class="col-md-3"><img src="{% static 'images/Bentley.jpg' %}" class="img-fluid" alt="Gallery 2"></div>
+            <div class="col-md-3"><img src="{% static 'images/Bugatti Chiron.jpg' %}" class="img-fluid" alt="Gallery 3"></div>
+            <div class="col-md-3"><img src="{% static 'images/Audi Q7.jpg' %}" class="img-fluid" alt="Gallery 4"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews Section -->
+<section id="reviews" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center">Customer Reviews</h2>
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <img src="{% static 'images/John Doe.jpg' %}" 
+                         class="rounded-circle mx-auto mb-3 shadow" 
+                         alt="John Doe" width="80" height="80">
+                    <p>"Amazing service and top quality cars. Highly recommend CarShowroom!"</p>
+                    <p class="fw-bold">- John Doe</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <img src="{% static 'images/Sarah M.jpg' %}" 
+                         class="rounded-circle mx-auto mb-3 shadow" 
+                         alt="Sarah M." width="80" height="80">
+                    <p>"I found my dream SUV here. The staff were so helpful and professional."</p>
+                    <p class="fw-bold">- Sarah M.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-3 text-center">
+                    <img src="{% static 'images/Michael K.jpg' %}" 
+                         class="rounded-circle mx-auto mb-3 shadow" 
+                         alt="Michael K." width="80" height="80">
+                    <p>"Smooth process and fair prices. Definitely coming back!"</p>
+                    <p class="fw-bold">- Michael K.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+    <div class="container">
+        <p>&copy; 2025 CarShowroom. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  const sections = document.querySelectorAll("section");
+
+  const revealOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    sections.forEach(sec => {
+      const sectionTop = sec.getBoundingClientRect().top;
+      if (sectionTop < triggerBottom) {
+        sec.classList.add("visible");
+      }
+    });
+  };
+
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll(); // run on page load
+</script>
+
+</body>
+</html>

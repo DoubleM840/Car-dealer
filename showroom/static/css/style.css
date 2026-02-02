@@ -1,0 +1,284 @@
+/* === Global Styles === */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: url("../images/Pagani.jpg") no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 15px 20px;
+    transition: background 0.4s ease-in-out;
+}
+
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #ffc107 !important;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: #fff !important;
+    margin-right: 20px;
+    font-weight: 500;
+    transition: color 0.3s ease-in-out, transform 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #ffc107 !important;
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero {
+    background-color: rgba(0, 0, 0, 0.85); /* solid black overlay */
+    color: white;
+    padding-top: 100px;
+    padding-bottom: 70px;
+    text-align: center;
+    border-radius: 0;   /* remove rounded corners */
+    margin: 0;          /* remove spacing */
+    max-width: 100%;    /* full width */
+    width: 100%;
+}
+
+.hero-img {
+    height: 100vh;  /* full screen height */
+    object-fit: cover;
+    filter: brightness(65%);
+}
+
+.carousel-caption {
+    bottom: 20%;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+}
+
+.carousel-caption h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.carousel-caption p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.carousel-caption .btn {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+
+/* === Section Styling with Multi-Color Gradients === */
+section {
+    border-radius: 12px;
+    margin: 60px auto; /* bigger gap between sections */
+    padding: 40px 20px;
+    max-width: 1200px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    color: #fff;
+
+    /*  animation base */
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* About Section – Sunset vibes */
+#about {
+    background: linear-gradient(135deg, rgba(255,111,97,0.9), rgba(255,153,102,0.85), rgba(255,154,139,0.85), rgba(255,195,113,0.9));
+}
+
+#about h2 {
+    font-weight: 700;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+#about p {
+    font-size: 1.1rem;
+}
+
+/* Gallery Section – Ocean vibes */
+#gallery {
+    background: linear-gradient(135deg, rgba(79,172,254,0.9), rgba(0,242,254,0.85), rgba(67,233,123,0.85), rgba(56,249,215,0.9));
+    text-align: center;
+}
+
+#gallery img {
+    border-radius: 12px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+#gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* Reviews Section – Aurora vibes */
+#reviews {
+    background: linear-gradient(135deg, rgba(102,126,234,0.9), rgba(118,75,162,0.85), rgba(106,17,203,0.85), rgba(37,117,252,0.9));
+    color: #fff;
+    text-align: center;
+}
+
+#reviews .card {
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    padding: 20px;
+}
+
+#reviews .card-text {
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+#reviews .fw-bold {
+    margin-top: 12px;
+    color: #444;
+}
+
+/* Browse Cars CTA – Tropical vibes */
+#browse-cars {
+    background: linear-gradient(135deg, rgba(247,151,30,0.9), rgba(255,210,0,0.85), rgba(255,81,47,0.85), rgba(221,36,118,0.9));
+    color: #fff;
+    text-align: center;
+    border: none;
+}
+
+#browse-cars h2 {
+    font-weight: 800;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+#browse-cars .btn {
+    background: #fff;
+    color: #000;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#browse-cars .btn:hover {
+    background: #f1f1f1;
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 25px 0;
+    border-radius: 16px 16px 0 0;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.success-section .card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.success-section .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.success-section h2, .success-section p {
+    text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+}
+
+.success-section .btn-warning {
+    background: #ffc107;
+    border: none;
+    transition: all 0.3s;
+}
+
+.success-section .btn-warning:hover {
+    background: #e0a800;
+    transform: scale(1.05);
+}
+
+.success-section .btn-outline-warning {
+    border: 2px solid #ffc107;
+    color: #ffc107;
+    transition: all 0.3s;
+}
+
+.success-section .btn-outline-warning:hover {
+    background: #ffc107;
+    color: #111;
+    transform: scale(1.05);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .success-section .card img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .success-section .btn {
+        width: 100%;
+    }
+}
+
+.payment-section {
+    background: url("../images/Pagani.jpg") no-repeat center center fixed;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+    min-height: 100vh;
+}
+
+.payment-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6); /* dark overlay */
+    z-index: 0;
+}
+
+.payment-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+
+.navbar-brand img {
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.1);
+}

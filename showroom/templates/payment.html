@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="payment-section py-5" style="background: linear-gradient(145deg, #f8f9fa, #e9ecef);">
+  <div class="container shadow-sm p-4 rounded-4" style="max-width:750px; background-color:white; position:relative; z-index:2;">
+    
+    <!-- Page Header -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">💳 Secure Payment</h2>
+      <p class="text-muted">Complete your booking for: <strong>{{ car.name }}</strong></p>
+    </div>
+
+    <!-- Django Messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} shadow-sm fade show" role="alert">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <!-- Car Details Card -->
+    <div class="card shadow-sm border-0 mb-4 hover-card">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-4">
+          <img src="{{ car.image.url }}" class="img-fluid rounded-start rounded-4" alt="{{ car.name }}">
+        </div>
+        <div class="col-md-8 p-3">
+          <h5 class="mb-1">{{ car.name }}</h5>
+          <p class="mb-0">Price: <strong class="text-success">${{ car.price }}</strong></p>
+          {% if car.offer %}
+            <p class="mt-2"><span class="badge bg-success">🔥 Special Offer</span></p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment Options -->
+    <div class="card p-4 shadow-lg border-0 rounded-4">
+      <form method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="car_id" value="{{ car.id }}">
+
+        <!-- Payment Method Selector -->
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Select Payment Method</label>
+          <div class="d-flex gap-3 flex-wrap">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="payment_method" id="cardOption" value="card" checked>
+              <label class="form-check-label" for="cardOption">💳 Credit/Debit Card</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="payment_method" id="paypalOption" value="paypal">
+              <label class="form-check-label" for="paypalOption">🅿️ PayPal</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="payment_method" id="mobileOption" value="mobile">
+              <label class="form-check-label" for="mobileOption">📱 Mobile Money</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Payment Fields -->
+        <div id="cardFields" class="payment-fields">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Cardholder Name</label>
+            <input type="text" class="form-control form-control-lg" name="card_name" placeholder="John Doe">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Card Number</label>
+            <input type="text" class="form-control form-control-lg" name="card_number" placeholder="1234 5678 9012 3456" inputmode="numeric">
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Expiry (MM/YY)</label>
+              <input type="text" class="form-control form-control-lg" name="expiry" placeholder="08/27">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">CVV</label>
+              <input type="text" class="form-control form-control-lg" name="cvv" placeholder="123" inputmode="numeric">
+            </div>
+          </div>
+        </div>
+
+        <!-- PayPal Fields -->
+        <div id="paypalFields" class="payment-fields d-none">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">PayPal Email</label>
+            <input type="email" class="form-control form-control-lg" name="paypal_email" placeholder="example@paypal.com">
+          </div>
+        </div>
+
+        <!-- Mobile Money Fields -->
+        <div id="mobileFields" class="payment-fields d-none">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Mobile Number</label>
+            <input type="text" class="form-control form-control-lg" name="mobile_number" placeholder="+254700123456">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Provider</label>
+            <select class="form-select form-select-lg" name="provider">
+              <option value="mpesa">M-Pesa</option>
+              <option value="airtel">Airtel Money</option>
+              <option value="telkom">T-Kash</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-success w-100 py-3 fw-bold fs-5 hover-btn" type="submit">
+          ✅ Pay ${{ car.price }}
+        </button>
+      </form>
+    </div>
+
+    <!-- Back Link -->
+    <div class="text-center mt-4">
+      <a href="{% url 'cars' %}" class="btn btn-outline-secondary btn-sm">
+        ⬅ Back to Cars
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Scripts -->
+<script>
+(function () {
+  'use strict';
+  var forms = document.querySelectorAll('.needs-validation');
+  Array.prototype.slice.call(forms)
+    .forEach(function (form) {
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+
+  // Toggle Payment Fields
+  const cardFields = document.getElementById("cardFields");
+  const paypalFields = document.getElementById("paypalFields");
+  const mobileFields = document.getElementById("mobileFields");
+
+  document.querySelectorAll('input[name="payment_method"]').forEach((radio) => {
+    radio.addEventListener("change", function() {
+      cardFields.classList.add("d-none");
+      paypalFields.classList.add("d-none");
+      mobileFields.classList.add("d-none");
+
+      if (this.value === "card") cardFields.classList.remove("d-none");
+      if (this.value === "paypal") paypalFields.classList.remove("d-none");
+      if (this.value === "mobile") mobileFields.classList.remove("d-none");
+    });
+  });
+})();
+</script>
+
+<!-- Styles -->
+<style>
+.hover-card:hover { transform: translateY(-3px); transition: 0.3s ease; }
+.hover-btn:hover { background-color: #28a745cc; transition: 0.3s ease; }
+</style>
+
+{% endblock %}

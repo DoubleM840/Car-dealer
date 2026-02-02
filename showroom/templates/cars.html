@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<header class="hero-cars text-white text-center d-flex align-items-center" 
+        style="background: url() center/cover no-repeat; height: 50vh;">
+  <div class="container">
+    <h1 class="display-4 fw-bold"> Explore Our Car Collection</h1>
+    <p class="lead">Browse cars by brand, see prices, and book instantly.</p>
+  </div>
+</header>
+
+<!-- Cars by Brand -->
+<section class="cars-page py-5">
+  <div class="container">
+    {% for brand, cars in brands.items %}
+      <h2 class="mb-4 text-primary fw-bold border-bottom pb-2"> {{ brand }}</h2>
+      <div class="row g-4 mb-5">
+        {% for car in cars %}
+        <div class="col-md-4">
+          <div class="card shadow-sm h-100 hover-card">
+            <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car.name }}">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">{{ car.name }}</h5>
+              <p class="price fw-semibold">
+                Price: <span class="text-primary">${{ car.price }}</span>
+              </p>
+              {% if car.offer %}
+                <span class="badge bg-success mb-2">🔥 On Offer</span>
+              {% endif %}
+              <a href="{% url 'book_car' car.id %}" class="btn btn-outline-warning w-100 mt-2"> Book Now</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% empty %}
+      <p class="text-center">No cars available 🚘.</p>
+    {% endfor %}
+  </div>
+</section>
+
+{% endblock %}

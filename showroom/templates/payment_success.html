@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="success-section py-5 text-center">
+  <div class="container" style="max-width:700px;">
+    
+    <div class="card shadow-lg border-0 p-5">
+      
+      <!-- Success Icon -->
+      <div class="mb-4">
+        <i class="bi bi-check-circle-fill text-success" style="font-size:4rem;"></i>
+      </div>
+
+      <!-- Success Message -->
+      <h2 class="fw-bold text-success">Payment Successful!</h2>
+      <p class="lead mb-2">
+        Your booking for <strong>{{ booking.car.name }}</strong> has been confirmed 🎉
+      </p>
+      {% if payment_method %}
+      <p class="text-muted">
+        Paid via: <strong class="text-dark">{{ payment_method|title }}</strong>
+      </p>
+      {% endif %}
+
+      <!-- Booking Reference -->
+      {% if booking_ref %}
+        <div class="alert alert-info fw-bold">
+          Booking Reference: {{ booking_ref }}
+        </div>
+      {% endif %}
+
+      <!-- Action Buttons -->
+      <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+        <a href="{% url 'cars' %}" class="btn btn-primary">🚘 Browse More Cars</a>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">🏠 Back Home</a>
+        <a href="{% url 'download_receipt' booking_ref=booking_ref %}" class="btn btn-success">
+          🧾 Download Receipt
+        </a>
+      </div>
+
+      <!-- Car Details Card -->
+      <div class="card mx-auto shadow-sm mb-4" style="max-width:400px;">
+        <img src="{{ booking.car.image.url }}" class="card-img-top" alt="{{ booking.car.name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ booking.car.brand }} {{ booking.car.name }}</h5>
+          <p class="mb-0">Price Paid: <strong>${{ booking.car.price }}</strong></p>
+          {% if booking.car.offer %}
+            <span class="badge bg-success mt-2">Special Offer Applied</span>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,300 @@
+/*  General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url("../images/Pagani.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/*  Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(0, 0, 0, 0.85);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(6px);
+    border-bottom: 2px solid #ff7b00;
+    transition: background 0.4s ease-in-out;
+    animation: slideDown 0.8s ease-in-out;
+}
+
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.logo, .navbar-brand {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffcc00;
+    transition: transform 0.3s;
+    letter-spacing: 1px;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links li a, .nav-link {
+    text-decoration: none;
+    color: #fff !important;
+    font-weight: 500;
+    transition: color 0.3s, transform 0.2s ease, border-bottom 0.3s;
+    padding: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active,
+.nav-link:hover,
+.nav-link.active {
+    color: #ff7b00 !important;
+    border-bottom: 2px solid #ff7b00;
+    transform: translateY(-2px);
+}
+
+.nav-links .login-link {
+    color: #ffcc00 !important;
+    font-weight: 700;
+}
+
+.nav-links .login-link:hover {
+    color: #ff7b00 !important;
+}
+
+/* === Hero Sections === */
+.hero, .hero-cars {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero {
+    background: url("../images/Bugatti Chiron.jpg") center/cover no-repeat;
+}
+
+.hero-cars {
+    background: url("../images/Pagani.jpg") no-repeat center center fixed;
+    height: 55vh;
+    border-bottom: 5px solid #ff7b00;
+}
+
+.hero .overlay, .hero-cars::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.hero-cars .container {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+.hero h1, .hero-cars h1 {
+    font-weight: 900;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    animation: fadeInUp 1s ease forwards;
+}
+
+.hero h1 { font-size: 3rem; margin-bottom: 15px; }
+.hero p { font-size: 1.2rem; max-width: 650px; animation: fadeInUp 1.3s ease forwards; }
+
+.hero-cars h1 { font-size: 3.5rem; letter-spacing: 2px; color: #ffc107; margin-bottom: 15px; }
+.hero-cars p { font-size: 1.2rem; margin-top: 15px; font-weight: 400; opacity: 0.95; }
+
+/* === Filter Section === */
+.filter-section {
+    background: #fff;
+    padding: 20px 0;
+    border-bottom: 2px solid #eee;
+    text-align: center;
+}
+
+.filter-section .btn {
+    border-radius: 25px;
+    font-weight: 600;
+    padding: 10px 20px;
+    transition: all 0.3s ease;
+}
+
+.filter-section .btn-outline-primary {
+    border: 2px solid #ff7b00;
+    color: #ff7b00;
+}
+
+.filter-section .btn-outline-primary:hover {
+    background: #ff7b00;
+    color: #fff;
+}
+
+.filter-section .btn-outline-success {
+    border: 2px solid #28a745;
+    color: #28a745;
+}
+
+.filter-section .btn-outline-success:hover {
+    background: #28a745;
+    color: #fff;
+}
+
+/* === Cars Grid === */
+.car-card, .hover-card {
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    background: #fff;
+    will-change: transform;
+}
+
+.car-card img, .hover-card img, .card img {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.car-card:hover, .hover-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.car-card:hover img, .hover-card:hover img {
+    transform: scale(1.07);
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-body h5 {
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+.card-body p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.price {
+    font-weight: bold;
+    font-size: 1.15rem;
+    color: #ff7b00;
+    margin: 10px 0;
+}
+
+.badge.bg-success {
+    font-size: 0.9rem;
+    padding: 6px 14px;
+    border-radius: 12px;
+    background-color: #28a745 !important;
+}
+
+/* === Buttons === */
+.card-body .btn {
+    border-radius: 30px;
+    padding: 11px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.card-body .btn-warning {
+    background: #ffc107;
+    border: none;
+    color: #222;
+}
+
+.card-body .btn-warning:hover {
+    background: #e0a800;
+    transform: scale(1.05);
+}
+
+.card-body .btn-outline-primary {
+    border: 2px solid #ff7b00;
+    color: #ff7b00;
+    background: transparent;
+}
+
+.card-body .btn-outline-primary:hover {
+    background: #ff7b00;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.offer-badge {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* === Animations === */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* === Footer === */
+footer {
+    background: rgba(0,0,0,0.95);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 4px solid #ff7b00;
+    border-radius: 12px 12px 0 0;
+}
+
+/* === Responsive Tweaks === */
+@media (max-width: 768px) {
+    .hero-cars h1 { font-size: 2.4rem; }
+    .hero-cars p { font-size: 1rem; }
+    .car-card img { height: 180px; }
+}
+
+@media (max-width: 480px) {
+    .hero-cars h1 { font-size: 2rem; }
+    .hero-cars p { font-size: 0.9rem; }
+    .nav-links { flex-direction: column; gap: 15px; }
+}

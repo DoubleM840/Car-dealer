@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register -LUXURY AUTO</title>
+  <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+      <div class="logo">LUXURY AUTO</div>
+      <ul class="nav-links">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'register' %}" class="active">Register</a></li>
+      </ul>
+  </nav>
+
+  <!-- Register Form -->
+  <section class="form-container">
+      <div class="form-card">
+          <h2>Create Account</h2>
+          <form method="post">
+              {% csrf_token %}
+              
+              <!-- Username -->
+              <div class="input-group">
+                  <label>Username</label>
+                  <input type="text" name="username" placeholder="Choose a username" required>
+              </div>
+
+              <!-- Full Name -->
+              <div class="input-group">
+                  <label>Full Name</label>
+                  <input type="text" name="name" placeholder="Enter your full name" required>
+              </div>
+
+              <!-- Email -->
+              <div class="input-group">
+                  <label>Email</label>
+                  <input type="email" name="email" placeholder="Enter your email" required>
+              </div>
+
+              <!-- Password -->
+              <div class="input-group">
+                  <label>Password</label>
+                  <input type="password" name="password1" placeholder="Enter password" required>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="input-group">
+                  <label>Confirm Password</label>
+                  <input type="password" name="password2" placeholder="Confirm password" required>
+              </div>
+
+              <!-- Submit -->
+              <button type="submit" class="btn">Register</button>
+              <p class="redirect">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+          </form>
+      </div>
+  </section>
+
+  <footer>
+      <p>&copy; 2025 Car Showroom. All rights reserved.</p>
+  </footer>
+</body>
+</html>
